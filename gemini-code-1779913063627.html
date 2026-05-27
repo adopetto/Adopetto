@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopetto | Infraestructura Sustentable y Permeable</title>
+    <style>
+        /* Paleta de Colores Minimalista y Texturas */
+        :root {
+            --color-principal: #1e252b; /* Gris asfalto oscuro */
+            --color-acento: #2ecc71;    /* Verde sustentable/ecológico */
+            --color-fondo-claro: #f8f9fa;
+            --color-texto: #333333;
+            --color-texto-mutado: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--color-texto);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Navegación */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eef2f5;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--color-principal);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--color-acento);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-texto-mutado);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--color-acento);
+        }
+
+        /* Sección Hero */
+        .hero {
+            padding: 120px 0 90px 0;
+            background: radial-gradient(circle at bottom right, #f1f8f5 0%, #ffffff 60%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--color-principal);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: var(--color-texto-mutado);
+            max-width: 700px;
+            margin: 0 auto 35px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-principal);
+            color: #ffffff;
+            padding: 14px 35px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--color-acento);
+            transform: translateY(-2px);
+        }
+
+        /* Seccion Aplicaciones / Enfoque */
+        .aplicaciones {
+            padding: 90px 0;
+            background-color: var(--color-fondo-claro);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-principal);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-texto-mutado);
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+            font-size: 16px;
+        }
+
+        .grid-apps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .app-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #eef2f5;
+            transition: transform 0.3s;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .app-card h3 {
+            font-size: 20px;
+            color: var(--color-principal);
+            margin-bottom: 15px;
+        }
+
+        .app-card p {
+            color: var(--color-texto-mutated);
+            font-size: 15px;
+            color: #555;
+        }
+
+        /* Producto Insignia: PETTO */
+        .producto-petto {
+            padding: 100px 0;
+            background-color: #ffffff;
+        }
+
+        .petto-box {
+            display: flex;
+            align-items: center;
+            background: var(--color-principal);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 60px;
+            gap: 50px;
+        }
+
+        .petto-info {
+            flex: 1;
+        }
+
+        .badge {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--color-acento);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .petto-info h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .petto-info p {
+            color: #bdc3c7;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        /* El bloque que representa visualmente el adoquín minimalista */
+        .petto-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .adoquin-shape {
+            width: 220px;
+            height: 220px;
+            background-color: #2c3e50;
+            border: 4px solid var(--color-acento);
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .adoquin-shape::after {
+            content: "PETTO";
+            color: rgba(255, 255, 255, 0.15);
+            font-weight: 900;
+            font-size: 32px;
+            letter-spacing: 2px;
+        }
+
+        /* Especificaciones Técnicas */
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .feature-item {
+            font-size: 14px;
+            color: #ecf0f1;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-item::before {
+            content: "✓";
+            color: var(--color-acento);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* Datos de Contacto y Planta */
+        .contacto {
+            padding: 90px 0;
+            background-color: var(--color-fondo-claro);
+            border-top: 1px solid #eef2f5;
+        }
+
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .info-col h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--color-principal);
+        }
+
+        .info-col p {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #444;
+        }
+
+        .info-col strong {
+            color: var(--color-principal);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-principal);
+            color: #7f8c8d;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #2c3e50;
+        }
+
+        /* Adaptabilidad Móvil */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+            nav ul li {
+                margin: 0 15px;
+            }
+            .hero h1 {
+                font-size: 34px;
+            }
+            .petto-box, .contacto-grid {
+                flex-direction: column;
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+            }
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación Superior -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Adopetto<span>.</span></div>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#infraestructura">Infraestructura</a></li>
+                    <li><a href="#petto">Adoquín Petto</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Principal (Hero) -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1>Materiales Permeables de Asfalto y PET Reciclado</h1>
+            <p>Rediseñamos la ingeniería vial del futuro con soluciones modulares de alta resistencia que mitigan inundaciones y fomentan la economía circular urbana.</p>
+            <a href="#contacto" class="btn">Solicitar Cotización</a>
+        </div>
+    </section>
+
+    <!-- Sección de Aplicaciones -->
+    <section id="infraestructura" class="aplicaciones">
+        <div class="container">
+            <h2 class="section-title">Infraestructura Urbana Avanzada</h2>
+            <p class="section-subtitle">Nuestras formulaciones de asfalto modificado están diseñadas para un alto rendimiento y adaptabilidad en diversos proyectos de construcción.</p>
+            
+            <div class="grid-apps">
+                <div class="app-card">
+                    <h3>Caminos y Senderos</h3>
+                    <p>Superficies estables con una permeabilidad óptima para andadores, parques y entornos naturales, reduciendo la erosión del suelo.</p>
+                </div>
+                <div class="app-card">
+                    <h3>Calles y Estacionamientos</h3>
+                    <p>Soportan cargas vehiculares medianas y ligeras. La flexibilidad añadida por los polímeros de PET evita agrietamientos climáticos estructurales.</p>
+                </div>
+                <div class="app-card">
+                    <h3>Soporte para Carreteras</h3>
+                    <p>Tecnología aplicada que favorece el rápido drenaje pluvial en superficies extendidas, mejorando la seguridad y fricción vehicular.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Especializada: PETTO -->
+    <section id="petto" class="producto-petto">
+        <div class="container">
+            <div class="petto-box">
+                <div class="petto-info">
+                    <span class="badge">Producto Insignia</span>
+                    <h2>Adoquín Cuadrado Petto</h2>
+                    <p>Petto es nuestra pieza de diseño modular clave. Un adoquín de geometría cuadrada perfecta que optimiza los tiempos de colocación y maximiza la absorción pluvial directa hacia los mantos acuíferos del subsuelo.</p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">Composición con PET post-consumo</div>
+                        <div class="feature-item">Estructura altamente permeable</div>
+                        <div class="feature-item">Formato geométrico cuadrado</div>
+                        <div class="feature-item">Resistencia al desgaste acelerado</div>
+                    </div>
+                </div>
+                <div class="petto-visual">
+                    <div class="adoquin-shape"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <div class="contacto-grid">
+                <div class="info-col">
+                    <h3>Hablemos de tu Proyecto</h3>
+                    <p>Si buscas incorporar materiales sustentables con normativas de permeabilidad ecológica para desarrollos públicos o privados, nuestro equipo está listo para asesorarte.</p>
+                    <p style="margin-top: 25px;"><strong>CEO:</strong> Luis Ángel Tejada Cárdenas</p>
+                    <p><strong>Correo Corporativo:</strong> <a href="mailto:adopettoorg@gmail.com" style="color: var(--color-acento); text-decoration: none; font-weight: 600;">adopettoorg@gmail.com</a></p>
+                </div>
+                <div class="info-col">
+                    <h3>Planta Central de Operaciones</h3>
+                    <p>Ubicados estratégicamente en el corazón logístico del país para una distribución ágil a toda la República Mexicana:</p>
+                    <p style="background: #ffffff; padding: 20px; border-radius: 6px; border: 1px solid #eef2f5; font-size: 15px; color: #555;">
+                        Eje 1 Norte, Lote 1, <br>
+                        Parque Industrial Toluca 2000, <br>
+                        C.P. 50233, Toluca de Lerdo, <br>
+                        Estado de México.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Adopetto. Todos los derechos reservados. Innovación en ingeniería e infraestructura sostenible.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
